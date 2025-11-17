@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Namma Kudla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">NK</div>
+        <div>
+          <h1>Namma Kudla</h1>
+          <p class="lead">Stories, tips & photos from travellers who love Mangalore</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="search" title="Search posts">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.5"/></svg>
+          <input id="q" placeholder="Search stories, places..." />
+        </div>
+        <button class="ghost" id="filterBtn">Filters</button>
+        <button class="btn" id="shareBtn">Share your story</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <div class="featured">
+          <div>
+            <h3>Sunset at Panambur</h3>
+            <p class="muted">Golden sands, street food and local music — find the best time to visit.</p>
+          </div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:12px;align-items:center;justify-content:space-between">
+          <div>
+            <h2 style="margin:0">Explore real travel experiences</h2>
+            <p class="muted">Personal stories, budget tips, hidden cafes and photo guides from locals & travellers.</p>
+          </div>
+          <div class="pill">Kudla </div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h3 style="margin-top:0">Quick Picks</h3>
+        <div class="muted" style="margin-bottom:10px">Popular tags</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="tag btnTag">beaches</button>
+          <button class="tag btnTag">food</button>
+          <button class="tag btnTag">heritage</button>
+          <button class="tag btnTag">budget</button>
+          <button class="tag btnTag">family</button>
+        </div>
+
+        <div style="margin-top:10px">
+          <h4 style="margin:0">Top contributors</h4>
+          <div class="muted" style="margin-top:8px">Local guides & visiting travellers</div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <div style="width:44px;height:44px;border-radius:50%;background:#234;color:white;display:flex;align-items:center;justify-content:center">SA</div>
+            <div style="width:44px;height:44px;border-radius:50%;background:#5c3;color:white;display:flex;align-items:center;justify-content:center">RJ</div>
+            <div style="width:44px;height:44px;border-radius:50%;background:#7c5cff;color:white;display:flex;align-items:center;justify-content:center">MK</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <main>
+      <div id="postsWrap">
+        <div class="grid" id="postsGrid"></div>
+      </div>
+
+      <div id="emptyState" class="empty" style="display:none">
+        <div class="empty">No stories yet — be the first to share your Kudla memory!</div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="muted">© Namma Kudla • A community travel blog</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="ghost" id="exportBtn">Export stories</button>
+        <button class="ghost" id="clearBtn">Clear all</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal for creating a story -->
+  <div class="overlay" id="overlay">
+    <div class="modal fade-in" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="margin:0">Share your Kudla story</h3>
+        <button class="ghost" id="closeModal">Close</button>
+      </div>
+      <form id="storyForm">
+        <div class="form-row">
+          <div class="col">
+            <label for="title">Title</label>
+            <input id="title" type="text" required placeholder="e.g. Two days at Tannirbhavi" />
+          </div>
+          <div class="col">
+            <label for="author">Your name</label>
+            <input id="author" type="text" placeholder="Your name or nickname" />
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <label for="tags">Tags (comma separated)</label>
+          <input id="tags" type="text" placeholder="beaches, food, budget" />
+        </div>
+        <div style="margin-top:10px">
+          <label for="content">Story</label>
+          <textarea id="content" placeholder="Share your experience, tips, and recommendations..." required></textarea>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+          <div style="flex:1">
+            <label for="photo">Add a photo (optional)</label>
+            <input id="photo" type="file" accept="image/*" />
+          </div>
+          <div style="width:140px">
+            <img id="imgPreview" class="preview" alt="preview" src="" style="display:none" />
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+          <button type="button" class="ghost" id="saveDraft">Save draft</button>
+          <button type="submit" class="btn">Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- A lightbox modal for reading a story -->
+  <div class="overlay" id="readerOverlay">
+    <div class="modal" id="readerModal"></div>
+  </div>
+
+  <script>
+    /* --- Small client-side single-file CMS using localStorage --- */
+    const q = s => document.querySelector(s);
+    const postsGrid = q('#postsGrid');
+    const overlay = q('#overlay');
+    const readerOverlay = q('#readerOverlay');
+    const readerModal = q('#readerModal');
+
+    // Utilities
+    function uid(){return Math.random().toString(36).slice(2,9)}
+    function timeNow(){return new Date().toISOString()}
+
+    // Seed sample posts (if none present)
+    const sample = [
+      {
+        id:uid(), title:'Evening at Panambur: Street Food & Sunset', author:'Anita', tags:['beaches','food'], img:'https://images.unsplash.com/photo-1493550496485-5a0b6f5211d7?auto=format&fit=crop&w=1200&q=60', excerpt:'A quick guide to timing your visit and best local snacks to try.', content:'Panambur at evening becomes lively — try the local chaat and fresh kingfish fry. Walk along the shore and catch the sunset near the lifeguard tower. Budget-friendly homestays are available nearby.', created:timeNow(), likes:12
+      },
+      {
+        id:uid(), title:'Hidden Heritage Walks', author:'Rohit', tags:['heritage','walks'], img:'https://images.unsplash.com/photo-1533004531838-3d6cc8c1f1db?auto=format&fit=crop&w=1200&q=60', excerpt:'Discover colonial buildings, temples and old markets off the tourist trail.', content:'Start near the Kudla old quay and follow the lanes — local shopkeepers are friendly and often share stories about the old days.', created:timeNow(), likes:5
+      }
+    ];
+
+    function getPosts(){
+      const raw = localStorage.getItem('nk_posts');
+      if(!raw) return sample.slice();
+      try{return JSON.parse(raw)}catch(e){console.error(e); return sample.slice()}
+    }
+    function savePosts(arr){localStorage.setItem('nk_posts', JSON.stringify(arr))}
+
+    // Render functions
+    function renderPosts(filter=''){
+      const posts = getPosts().slice().reverse();
+      postsGrid.innerHTML='';
+      if(posts.length===0){q('#emptyState').style.display='block'; return}
+      q('#emptyState').style.display='none';
+      const term = filter.trim().toLowerCase();
+      let shown=0;
+      posts.forEach(post=>{
+        if(term){
+          const hay = (post.title+post.content+(post.tags||[]).join(' ')+ (post.author||'')).toLowerCase();
+          if(!hay.includes(term)) return;
+        }
+        const el = document.createElement('article'); el.className='card fade-in';
+        el.innerHTML = `
+          <img loading="lazy" src="${post.img||'https://images.unsplash.com/photo-1505765059174-3c8a7c4a3d6e?auto=format&fit=crop&w=1200&q=60'}" alt="${post.title}" />
+          <div>
+            <div class="meta">
+              <div style="display:flex;gap:8px;align-items:center">
+                <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(180deg,#0b1220,#112233);display:flex;align-items:center;justify-content:center;font-weight:700">${(post.author||'A').slice(0,2).toUpperCase()}</div>
+                <div>
+                  <div class="title">${escapeHtml(post.title)}</div>
+                  <div class="muted" style="font-size:12px">by ${post.author||'Anonymous'} · ${new Date(post.created).toLocaleDateString()}</div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="muted" style="font-size:13px">${post.likes || 0} ♥</div>
+                <button class="ghost" data-id="${post.id}" data-action="read">Read</button>
+              </div>
+            </div>
+            <p class="excerpt">${escapeHtml(post.excerpt || (post.content||'').slice(0,120)+'...')}</p>
+            <div class="tags" style="margin-top:8px">${(post.tags||[]).map(t=>`<div class="tag">${escapeHtml(t)}</div>`).join('')}</div>
+          </div>
+        `;
+        postsGrid.appendChild(el);
+        shown++;
+      });
+      if(shown===0){q('#emptyState').style.display='block'}
+    }
+
+    // Helper to escape HTML
+    function escapeHtml(s){if(!s) return ''; return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+
+    // Modal controls
+    q('#shareBtn').addEventListener('click',()=>{overlay.style.display='flex';});
+    q('#closeModal').addEventListener('click',()=>{overlay.style.display='none'});
+    overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.style.display='none' })
+
+    // Reader modal
+    postsGrid.addEventListener('click', e=>{
+      const btn = e.target.closest('button[data-action]');
+      if(!btn) return;
+      const id = btn.dataset.id; const action = btn.dataset.action;
+      if(action==='read') openReader(id);
+    })
+
+    function openReader(id){
+      const posts = getPosts();
+      const post = posts.find(p=>p.id===id); if(!post) return;
+      readerModal.innerHTML = `
+        <div style="display:flex;gap:12px;align-items:center;justify-content:space-between">
+          <div>
+            <h2 style="margin:0">${escapeHtml(post.title)}</h2>
+            <div class="muted">by ${escapeHtml(post.author||'Anonymous')} · ${new Date(post.created).toLocaleString()}</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="like" data-like="${post.id}">${post.likes || 0} ♥</div>
+            <button class="ghost" id="closeReader">Close</button>
+          </div>
+        </div>
+        <hr style="margin:12px 0;border-color:rgba(255,255,255,0.03)" />
+        ${post.img?`<img src="${post.img}" style="width:100%;height:320px;object-fit:cover;border-radius:8px;margin-bottom:12px" />`:''}
+        <p class="muted">Tags: ${(post.tags||[]).map(t=>`<span class=\"tag\">${escapeHtml(t)}</span>`).join(' ')}</p>
+        <div style="margin-top:8px;color:var(--muted)">${escapeHtml(post.content).replaceAll('\n','<br>')}</div>
+      `;
+      readerOverlay.style.display='flex';
+      q('#closeReader').addEventListener('click', ()=> readerOverlay.style.display='none', {once:true});
+      readerOverlay.addEventListener('click', e=>{ if(e.target===readerOverlay) readerOverlay.style.display='none' }, {once:true})
+      readerModal.querySelector('.like')?.addEventListener('click', e=>{
+        const id = e.currentTarget.getAttribute('data-like');
+        likePost(id);
+      });
+    }
+
+    function likePost(id){
+      const posts = getPosts(); const idx = posts.findIndex(p=>p.id===id); if(idx===-1) return;
+      posts[idx].likes = (posts[idx].likes || 0) + 1;
+      savePosts(posts); renderPosts(q('#q').value);
+      // update reader
+      const likeEl = readerModal.querySelector('[data-like]'); if(likeEl) likeEl.textContent = posts[idx].likes + ' ♥';
+    }
+
+    // Form handling
+    const form = q('#storyForm');
+    const photo = q('#photo'); const preview = q('#imgPreview');
+    let draft = {};
+
+    photo.addEventListener('change', ()=>{
+      const f = photo.files[0]; if(!f) { preview.style.display='none'; preview.src=''; return }
+      const reader = new FileReader();
+      reader.onload = e=>{ preview.src = e.target.result; preview.style.display='block' };
+      reader.readAsDataURL(f);
+    })
+
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const posts = getPosts();
+      const data = {
+        id: uid(),
+        title: q('#title').value.trim(),
+        author: q('#author').value.trim() || 'Anonymous',
+        tags: q('#tags').value.split(',').map(t=>t.trim()).filter(Boolean),
+        content: q('#content').value.trim(),
+        excerpt: (q('#content').value.trim().slice(0,140)) + '...',
+        img: preview.src || '',
+        created: timeNow(), likes:0
+      };
+      posts.push(data); savePosts(posts); renderPosts(q('#q').value);
+      overlay.style.display='none'; form.reset(); preview.src=''; preview.style.display='none';
+    })
+
+    // Save draft
+    q('#saveDraft').addEventListener('click', ()=>{
+      const d = {title:q('#title').value, author:q('#author').value, tags:q('#tags').value, content:q('#content').value, img:preview.src}
+      localStorage.setItem('nk_draft', JSON.stringify(d)); alert('Draft saved locally')
+    })
+
+    // Load draft on open
+    q('#shareBtn').addEventListener('click', ()=>{
+      const raw = localStorage.getItem('nk_draft'); if(!raw) return;
+      try{const d=JSON.parse(raw); q('#title').value=d.title||''; q('#author').value=d.author||''; q('#tags').value=d.tags||''; q('#content').value=d.content||''; if(d.img){preview.src=d.img; preview.style.display='block'}}catch(e){}
+    })
+
+    // Search
+    q('#q').addEventListener('input', e=>{ renderPosts(e.target.value) })
+
+    // Tag quick filters
+    document.querySelectorAll('.btnTag').forEach(b=>b.addEventListener('click', e=>{ q('#q').value = e.target.textContent; renderPosts(e.target.textContent) }))
+
+    // Export and clear
+    q('#exportBtn').addEventListener('click', ()=>{
+      const data = getPosts(); const blob = new Blob([JSON.stringify(data, null,2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'namma-kudla-stories.json'; a.click(); URL.revokeObjectURL(url);
+    })
+    q('#clearBtn').addEventListener('click', ()=>{ if(confirm('Clear all local stories? This is irreversible.')){ localStorage.removeItem('nk_posts'); renderPosts(); } })
+
+    // Initial render
+    renderPosts();
+
+    // Small accessibility: close overlays with Esc
+    window.addEventListener('keydown', e=>{ if(e.key==='Escape'){ overlay.style.display='none'; readerOverlay.style.display='none'; } })
+  </script>
+</body>
+</html>
